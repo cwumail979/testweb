@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>운동 체크리스트</title>
+<style>
+body {
+  margin: 0;
+}
+
+ul {
+  text-align: center;
+  border-bottom: 1px solid #555555;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  width: 130px;
+  background-color: #f1f1f1;
+  position: fixed;
+  height: 100%;
+  overflow: auto;
+}
+
+li a {
+  display: block;
+  color: black;
+  padding: 8px 16px;
+  text-decoration: none;
+}
+
+li a.active {
+  background-color: #04AA6D;
+  color: white;
+}
+
+li a:hover:not(.active) {
+  background-color: #555555;
+  color: white;
+}
+</style>
+<script>
+let el = "";
+let i = 1;
+let tpm = 0;
+function ins() {
+  let x = prompt("추가할 운동을 입력하세요.");
+  el = el + i + ". " + x + " \n";
+  i++;
+  document.getElementById("exli").innerHTML = el;
+}
+function del() {
+  let x = prompt("삭제할 운동을 입력하세요.(예: 1. 운동이름)");
+  let y = x.charAt(0);
+  el = el.replace(x, "");
+  for(let j = i; j > y; j--)
+    el = el.replace(j, j-1);
+  i--;
+  document.getElementById("exli").innerHTML = el;
+}
+function tp() {
+  tpm = tpm + 30;
+  document.getElementById("tpm").innerHTML = tpm + "분";
+}
+function tm() {
+  if(tpm <= 30)
+    tpm = 0;
+  else
+    tpm = tpm - 30;
+  document.getElementById("tpm").innerHTML = tpm + "분";
+}
+
+</script>
+</head>
+<body>
+
+<ul>
+  <li><a class="active" href="#home">홈</a></li>
+  <li><a href="#list">운동 목록</a></li>
+  <li><a href="#time">운동 시간</a></li>
+  <li><a href="#check">완료 여부</a></li>
+</ul>
+
+<div id="home" style="margin-left:130px;padding:1px 16px;height:1000px;">
+  <h2>운동 체크리스트</h2>
+  <hr>
+  <h3 id="list">운동 목록</h3>
+  <p id="exli"></p>
+  <button onclick="ins()">운동 추가</button>
+  <button onclick="del()">운동 삭제</button>
+  <hr>
+  <h3 id="time">운동 시간</h3>
+  <p id="tpm">0분</p>
+  <button onclick="tp()">+</button>
+  <button onclick="tm()">-</button>
+  <hr>
+  <h3 id="check">완료 여부</h3>
+  <form>
+    <input type="checkbox" id="yes" name="yes" value="yes">
+    <label for="yes">운동 완료</label><br>
+    <input type="checkbox" id="no" name="no" value="no">
+    <label for="no">운동 미완</label><br><br>
+    <input type="submit" value="확인">
+  </form> 
+  <hr>
+  <p></p>
+</div>
+</body>
+</html>
